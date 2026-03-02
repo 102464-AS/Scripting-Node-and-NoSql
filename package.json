@@ -1,0 +1,24 @@
+{
+  "name": "scripting-node-and-nosql",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/102464-AS/Scripting-Node-and-NoSql.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/102464-AS/Scripting-Node-and-NoSql/issues"
+  },
+  "homepage": "https://github.com/102464-AS/Scripting-Node-and-NoSql#readme",
+  "dependencies": {
+    "mongodb": "^7.1.0"
+  }
+}
