@@ -1,25 +1,24 @@
-const { MongoClient, ServerApiVersion } = require('mongodb');
-const uri = "mongodb+srv://102464_db_user:rk0L3DvcqfTPgmsF@cluster0.0bb1okj.mongodb.net/?appName=Cluster0";
-// rk0L3DvcqfTPgmsF
-// Create a MongoClient with a MongoClientOptions object to set the Stable API version
-const client = new MongoClient(uri, {
-  serverApi: {
-    version: ServerApiVersion.v1,
-    strict: true,
-    deprecationErrors: true,
-  }
+const express = require('express')
+const { client } = require("./src/dbConnect.js")
+
+const port = 8080;
+const app = express()
+
+app.get('/', (req, res) => {
+    async function run() {
+      try {
+        await client.connect();
+       await client.db("admin").command({ ping: 1 });
+        res.send("Connected to MongoDB successfully!")
+      } finally {
+      await client.close();
+      }
+    }
+
+    run().catch(console.dir);
 });
 
-async function run() {
-  try {
-    // Connect the client to the server	(optional starting in v4.7)
-    await client.connect();
-    // Send a ping to confirm a successful connection
-    await client.db("admin").command({ ping: 1 });
-    console.log("Pinged your deployment. You successfully connected to MongoDB!");
-  } finally {
-    // Ensures that the client will close when you finish/error
-    await client.close();
-  }
-}
-run().catch(console.dir);
+app.listen(port, () => {
+  console.log(`Example app listening at http://localhost:${port}`);
+}); 
+
